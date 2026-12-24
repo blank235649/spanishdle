@@ -11,13 +11,18 @@ async function RandomGame({ category }: { category: Category }) {
   return <Game key={category.slug} category={category} initialWordIndex={initialWordIndex} />;
 }
 
-export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
+export default function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
+  return (
+    <Suspense fallback={<div className={styles.shell} role="status">Loading game...</div>}>
+      <CategoryContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CategoryContent({ params }: { params: Promise<{ category: string }> }) {
   const { category: slug } = await params;
   const category = categories.find((item) => item.slug === slug);
   if (!category) notFound();
-  return (
-    <Suspense fallback={<div className={styles.shell} role="status">Loading game...</div>}>
-      <RandomGame category={category} />
-    </Suspense>
-  );
+
+  return <RandomGame category={category} />;
 }
