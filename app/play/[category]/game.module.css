@@ -1,0 +1,210 @@
+.shell {
+  min-height: calc(100svh - 56px);
+  background: #121213;
+  color: #f8f8f8;
+}
+
+.main {
+  --tile-gap: 5px;
+  --word-gap: 10px;
+  --tile-size: min(54px, calc((100% - (var(--letter-count) - 1) * var(--tile-gap) - var(--word-break-count) * var(--word-gap)) / var(--letter-count)));
+  min-height: calc(100svh - 56px);
+  padding: 11px 16px 24px;
+  background: #121213;
+}
+
+.main :global(.dark-clue) {
+  height: auto;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 8px 0;
+  text-align: center;
+}
+
+.main :global(.dark-clue > div) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.main :global(.dark-clue strong) {
+  color: #f8f8f8;
+  font-size: clamp(24px, 5vw, 30px);
+}
+
+.main :global(.dark-board) {
+  gap: var(--tile-gap);
+}
+
+.main :global(.dark-board .board-row) {
+  gap: var(--tile-gap);
+  width: 100%;
+}
+
+.main :global(.dark-board .tile).wordStart {
+  margin-left: var(--word-gap);
+}
+
+.main :global(.dark-board .tile) {
+  width: var(--tile-size);
+  height: auto;
+  aspect-ratio: 1;
+  font-size: clamp(6px, calc((100vw - 32px) / var(--letter-count) * 0.4), 25px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: 2px solid #3a3a3c;
+  outline-offset: -2px;
+  background-color: #121213;
+  color: #f8f8f8;
+  image-rendering: pixelated;
+}
+
+.main :global(.dark-board .tile.filled) {
+  background-color: #121213;
+  outline-color: #565758;
+}
+
+.main :global(.dark-board .board-row).incomplete :global(.tile) {
+  outline-color: #bc6565;
+}
+
+.main :global(.dark-board .tile.correct) {
+  background-color: #538d4e;
+  outline-color: #538d4e;
+}
+
+.main :global(.dark-board .tile.present) {
+  background-color: #b59f3b;
+  outline-color: #b59f3b;
+}
+
+.main :global(.dark-board .tile.absent) {
+  background-color: #3a3a3c;
+  outline-color: #3a3a3c;
+}
+
+.main :global(.dark-board .tile),
+.main :global(.dark-board .tile.filled),
+.main :global(.dark-board .tile.correct),
+.main :global(.dark-board .tile.present),
+.main :global(.dark-board .tile.absent) {
+  background-image: url("/button1.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.main :global(.dark-keyboard) {
+  position: static;
+  width: min(510px, 100%);
+  transform: none;
+  margin-top: 12px;
+  gap: 7px;
+}
+
+.main :global(.keyboard-row) {
+  gap: 6px;
+  padding: 0;
+}
+
+.main :global(.keyboard-key) {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  max-width: none;
+  height: 61px;
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: none;
+  background: #818384;
+  color: #fff;
+  font-size: 19px;
+}
+
+.main :global(.keyboard-key:hover) {
+  background: #97999a;
+}
+
+.main :global(.enter-key),
+.main :global(.backspace-key) {
+  flex-grow: 1.5;
+  font-size: 14px;
+}
+
+.main :global(.dark-message) {
+  position: static;
+  margin-top: 10px;
+  text-align: center;
+  color: #d7dadc;
+}
+
+.resultDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(360px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 28px;
+  border: 1px solid #565758;
+  border-radius: 8px;
+  background: #121213;
+  color: #f8f8f8;
+  text-align: center;
+}
+
+.resultDialog::backdrop {
+  background: rgb(0 0 0 / 70%);
+}
+
+.resultDialog h2 {
+  font-size: 22px;
+}
+
+.resultWord {
+  margin: 16px 0 24px;
+  overflow-wrap: anywhere;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.resultButton {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #000;
+  background: #818384;
+  color: #fff;
+  font-weight: 700;
+}
+
+.resultButton:hover {
+  background: #97999a;
+}
+
+.resultButton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .main {
+    --tile-size: min(62px, calc((100% - (var(--letter-count) - 1) * var(--tile-gap) - var(--word-break-count) * var(--word-gap)) / var(--letter-count)));
+    padding: 10px 12px 18px;
+  }
+
+  .main :global(.keyboard-key) {
+    height: clamp(40px, 13vw, 61px);
+    font-size: clamp(14px, 4vw, 19px);
+  }
+
+  .main :global(.enter-key),
+  .main :global(.backspace-key) {
+    font-size: clamp(10px, 3vw, 14px);
+  }
+}

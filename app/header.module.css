@@ -1,0 +1,20 @@
+.header {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid #3a3a3c;
+  background: #121213;
+  color: #f8f8f8;
+}
+
+.header h1 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.header a:focus-visible {
+  outline: 2px solid #f8f8f8;
+  outline-offset: 4px;
+}
