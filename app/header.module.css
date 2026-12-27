@@ -3,9 +3,9 @@
   height: 56px;
   align-items: center;
   padding: 0 16px;
-  border-bottom: 1px solid #3a3a3c;
-  background: #121213;
-  color: #f8f8f8;
+  border-bottom: 1px solid var(--beige-border);
+  background: var(--beige-surface);
+  color: var(--beige-ink);
 }
 
 .header h1 {
@@ -15,6 +15,6 @@
 }
 
 .header a:focus-visible {
-  outline: 2px solid #f8f8f8;
+  outline: 2px solid var(--beige-ink);
   outline-offset: 4px;
 }

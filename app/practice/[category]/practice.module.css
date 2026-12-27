@@ -1,0 +1,112 @@
+.page {
+  min-height: calc(100svh - 56px);
+  padding: 32px 16px 48px;
+  background: var(--cream);
+  color: var(--beige-ink);
+  text-align: center;
+}
+
+.back {
+  display: block;
+  max-width: 480px;
+  margin: 0 auto 24px;
+  text-align: left;
+}
+
+.page h1 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.progress {
+  margin: 8px 0 20px;
+  color: #716351;
+}
+
+.card {
+  display: block;
+  width: min(480px, 100%);
+  min-height: 260px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--beige-ink);
+  perspective: 1000px;
+  font-size: clamp(24px, 6vw, 36px);
+  font-weight: 700;
+}
+
+.cardInner {
+  display: grid;
+  min-height: 260px;
+  transform-style: preserve-3d;
+  transition: transform 450ms ease;
+}
+
+.flipped {
+  transform: rotateY(180deg);
+}
+
+.cardFace {
+  display: flex;
+  grid-area: 1 / 1;
+  padding: 24px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 2px solid var(--beige-border);
+  border-radius: 12px;
+  background: var(--topic-color, var(--beige-surface));
+  backface-visibility: hidden;
+  overflow-wrap: anywhere;
+}
+
+.cardBack {
+  transform: rotateY(180deg);
+}
+
+.card small {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.controls button {
+  min-width: 120px;
+  padding: 12px 20px;
+  border: 1px solid var(--beige-border);
+  border-radius: 30px;
+  background: var(--beige-surface);
+  color: var(--beige-ink);
+  font-weight: 700;
+}
+
+.card:hover {
+  filter: brightness(0.96);
+}
+
+.controls button:hover {
+  background: #d8c6ab;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid var(--beige-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardInner {
+    transition: none;
+  }
+}

@@ -3,8 +3,8 @@
 .page {
   min-height: calc(100svh - 56px);
   padding: 40px;
-  background: #121213;
-  color: #121212;
+  background: var(--cream);
+  color: var(--beige-ink);
 }
 
 .grid {
@@ -19,14 +19,14 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #565758;
+  border: 1px solid var(--beige-border);
   border-radius: 9px;
-  background: #555557;
+  background: var(--beige-surface);
   text-align: center;
 }
 
-.card:focus-visible {
-  outline: 3px solid #fff;
+.card a:focus-visible {
+  outline: 3px solid var(--beige-ink);
   outline-offset: 3px;
 }
 
@@ -39,31 +39,7 @@
   justify-content: center;
   gap: 22px;
   padding: 20px;
-  background: #f5f5f5;
-}
-
-.card:nth-child(6n + 1) .cover {
-  background: #f7c5d5;
-}
-
-.card:nth-child(6n + 2) .cover {
-  background: #d7c6f4;
-}
-
-.card:nth-child(6n + 3) .cover {
-  background: #bfe1f4;
-}
-
-.card:nth-child(6n + 4) .cover {
-  background: #f9d6b7;
-}
-
-.card:nth-child(6n + 5) .cover {
-  background: #f7e5a9;
-}
-
-.card:nth-child(6n) .cover {
-  background: #c3e9d8;
+  background: var(--topic-color, #f5f5f5);
 }
 
 .icon {
@@ -100,24 +76,26 @@
 }
 
 .details {
+  display: grid;
+  gap: 10px;
   flex: 1;
   padding: 18px 23px;
-  color: #f8f8f8;
+  color: var(--beige-ink);
 }
 
 .play {
   display: block;
   width: 100%;
   padding: 13px 12px;
-  border: 1px solid #818384;
+  border: 1px solid var(--beige-border);
   border-radius: 30px;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.card:hover .play {
-  background: #69696b;
+.play:hover {
+  background: #d8c6ab;
 }
 
 @media (max-width: 650px) {

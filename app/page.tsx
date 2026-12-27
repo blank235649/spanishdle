@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { categories } from "./words";
 import styles from "./topics.module.css";
+import topicColors from "./topic-colors.module.css";
 
 const topicImages: Record<string, string> = {
   animals: "/beaver.png",
@@ -19,19 +20,20 @@ export default function Home() {
         {categories.map((category) => {
           const image = topicImages[category.slug];
           return (
-            <Link className={styles.card} href={`/play/${category.slug}`} key={category.slug} aria-label={`Play ${category.name}`}>
-              <div className={styles.cover}>
+            <div className={`${styles.card} ${topicColors[category.slug] ?? ""}`} key={category.slug}>
+              <Link className={styles.cover} href={`/play/${category.slug}`} aria-label={`Play ${category.name}`}>
                 <span className={styles.icon} aria-hidden="true">
                   {image
                     ? <Image className={styles.pixelIcon} src={image} alt="" width={64} height={64} unoptimized />
                     : category.emoji}
                 </span>
                 <h2>{category.name}</h2>
-              </div>
+              </Link>
               <div className={styles.details}>
-                <span className={styles.play}>Play</span>
+                <Link className={styles.play} href={`/play/${category.slug}`} aria-label={`Play ${category.name}`}>Play</Link>
+                <Link className={styles.play} href={`/practice/${category.slug}`} aria-label={`Practice ${category.name}`}>Practice</Link>
               </div>
-            </Link>
+            </div>
           );
         })}
       </section>

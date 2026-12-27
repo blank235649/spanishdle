@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
 @import "tailwindcss";
 
-:root{--ink:#252d27;--muted:#777b6e;--cream:#f8f8f0;--green:#294c3b;--line:#e7e8dc}
+:root{--ink:#252d27;--muted:#777b6e;--cream:#f5eddf;--beige-surface:#e9dcc8;--beige-border:#bbaa90;--beige-ink:#40382f;--green:#294c3b;--line:#e7e8dc}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
@@ -81,11 +81,11 @@ h1,h2,h3,p{margin:0}
 @media(max-width:900px){.sidebar{width:175px}.main-content{width:calc(100% - 50px)}.hero-copy{padding-left:30px}.hero h1{font-size:42px}.hero-art{min-width:260px}.art-circle{width:165px;height:165px}.art-hola{font-size:54px}.category-grid{gap:10px}.category-card{padding:11px}.how-section{grid-template-columns:repeat(3,1fr)}.how-heading{grid-column:1/-1}}
 @media(max-width:650px){.app-shell{display:block}.sidebar{width:auto;height:64px;padding:0 20px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid #e4e6d9}.sidebar-label,.sidebar-note,.sidebar-bottom{display:none}.sidebar-active{font-size:10px;padding:9px}.sidebar-active span{font-size:12px}.brand{font-size:20px}.brand-mark{width:30px;height:30px;font-size:22px}.main-content{width:calc(100% - 32px)}.topbar{height:55px}.topbar>span{font-size:7px}.language-pill{font-size:8px;padding:7px 9px}.hero{min-height:330px}.hero-copy{padding:30px 23px 150px}.hero h1{font-size:39px;margin:13px 0}.hero-copy>p{font-size:11px;max-width:280px}.hero-button{margin-top:16px}.hero-art{position:absolute;right:0;bottom:-36px;width:200px;min-width:0;height:190px}.art-circle{width:120px;height:120px;box-shadow:0 0 0 15px #dce8ce}.art-hola{font-size:41px}.art-card{font-size:7px;padding:7px}.art-card-one{top:15px;right:5%}.art-card-two{font-size:12px;bottom:48px;left:5%}.art-caption{display:none}.art-sparkle-one{top:15px}.topics-section{padding-top:32px}.section-heading h2{font-size:27px}.section-heading p{font-size:10px}.topic-count{font-size:7px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-card{min-height:175px}.category-illustration{height:78px;margin:8px 0 10px}.category-illustration span{font-size:43px}.card-bottom{display:block}.card-bottom h3{font-size:18px}.card-bottom p{font-size:9px}.word-count{display:block;margin-top:8px}.how-section{grid-template-columns:1fr;margin-top:24px;gap:17px;padding:22px}.how-heading{grid-column:auto}.footer{font-size:6px;line-height:1.5}.game-header{height:64px;padding:0 18px}.game-main{padding:28px 16px 0}.game-heading{gap:12px}.game-icon{height:60px;width:60px;font-size:30px}.game-heading h1{font-size:30px}.game-layout{grid-template-columns:1fr}.play-card{padding:24px 18px}.game-aside{display:grid;grid-template-columns:1fr;gap:10px}.guide-card{padding:20px}.guide-card h3{margin:10px 0}.legend{grid-template-columns:repeat(3,1fr);gap:8px}.legend>div{align-items:flex-start}.legend p{font-size:8px}.tip-card{margin:0}.tile{width:min(10vw,42px);height:min(10vw,42px);font-size:14px}.board-row{gap:4px}.board{gap:4px}.progress-pill{font-size:7px;padding:9px}}
 
-/* Compact dark Wordle-style game */
+/* Compact Wordle-style game */
 .game-shell {
   min-height: 100vh;
-  background: #0d111d;
-  color: #f7f8ff;
+  background: var(--cream);
+  color: var(--beige-ink);
   overflow: hidden;
 }
 .game-main {
@@ -97,8 +97,7 @@ h1,h2,h3,p{margin:0}
   display: flex;
   flex-direction: column;
   align-items: center;
-  background:
-    radial-gradient(circle at 50% 20%, rgba(24, 34, 58, 0.12), transparent 36%);
+  background: var(--cream);
 }
 .dark-back {
   position: absolute;
@@ -121,13 +120,13 @@ h1,h2,h3,p{margin:0}
   align-items: center;
   justify-content: center;
   gap: 9px;
-  color: #aeb6c8;
+  color: #786b5d;
   font-size: 10px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 .dark-clue strong {
-  color: #f7f8ff;
+  color: var(--beige-ink);
   font-family: "DM Serif Display", Georgia, serif;
   font-size: 20px;
   font-weight: 400;
